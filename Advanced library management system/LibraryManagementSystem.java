@@ -50,7 +50,7 @@ public class LibraryManagementSystem {
     }
 
     private static boolean isValidText(String text) {
-        if (text.isEmpty() || text == null || text.trim().equals("")) {
+        if (text == null || text.trim().isEmpty()) {
             return false;
         }
         return true;
@@ -85,6 +85,10 @@ public class LibraryManagementSystem {
 
                         isbn = sc.nextLine().trim();
 
+                    }
+                    if (libraryBooks.containsKey(isbn)) {
+                        System.out.println("The ISBN is already in the table, please add different ISBN!");
+                        continue;
                     }
                     String title;
                     System.out.print("Enter the book title: ");
@@ -176,12 +180,9 @@ public class LibraryManagementSystem {
                     } else {
                         System.out.print("Enter the International Standard Book Number(ISBN) for removing: ");
                         String isbnInput = sc.nextLine().trim();
-                        while (!(libraryBooks.containsKey(isbnInput))) {
-                            System.out.print("The ISBN is invalid, please enter again to remove: ");
-                            isbnInput = sc.nextLine().trim();
-                        }
                         if (libraryBooks.containsKey(isbnInput)) {
                             libraryBooks.remove(isbnInput);
+                            System.out.println("The book has been removed");
                         } else {
                             System.out.println("There is no ISBN in the library");
                         }
